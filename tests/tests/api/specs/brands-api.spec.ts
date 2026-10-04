@@ -27,12 +27,11 @@ test.describe('Brands API', () => {
         });
     });
 
-    test('PUT brandsList should return 405', async ({request}) => {
+    test('PUT brandsList is rejected as unsupported method', async ({request}) => {
         const response = await putBrandsList(request);
-        console.log(await response.text());
-    
+        // This API always returns HTTP 200; the actual result is in body.responseCode
         expect(response.status()).toBe(200);
-    
+
         const body = await response.json();
         expect(body.responseCode).toBe(405);
         expect(body.message).toBe('This request method is not supported.'); 

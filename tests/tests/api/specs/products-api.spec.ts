@@ -15,10 +15,9 @@ test.describe('Products API', () => {
         expect(body.products.length).toBeGreaterThan(0);
     });
 
-    test('POST productsList should return 405', async ({request}) => {
+    test('POST productsList is rejected as unsupported method', async ({request}) => {
         const response = await postProductsList(request);
-        console.log(await response.text());
-
+        // This API always returns HTTP 200; the actual result is in body.responseCode
         expect(response.status()).toBe(200);
 
         const body = await response.json();

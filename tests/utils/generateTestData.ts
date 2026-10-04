@@ -71,7 +71,7 @@ export function generateSingleUser(): User {
 
   return {
     title: title,
-    email: faker.internet.email(),
+    email: faker.string.uuid() + '@example.com',
     customerfullname: faker.person.fullName(),
     password: faker.internet.password(),
     birthDay: day.toString(),

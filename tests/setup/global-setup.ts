@@ -1,5 +1,6 @@
 import { request, expect, FullConfig } from '@playwright/test';
 import { generateSingleUser } from '../utils/generateTestData';
+import { createAccount } from '../tests/api/requests/api-requests';
 import * as fs from 'fs';
 
 
@@ -12,27 +13,7 @@ async function globalSetup(config: FullConfig) {
     const user = generateSingleUser();
     let responseBody;
     try {
-        const response = await apiContext.post('api/createAccount', {
-            form: {
-                name: user.customerfullname, 
-                email: user.email, 
-                password: user.password, 
-                title: user.title, 
-                birth_date: user.birthDay, 
-                birth_month: user.birthMonth, 
-                birth_year: user.birthYear, 
-                firstname: user.firstName, 
-                lastname: user.lastName, 
-                company: user.company, 
-                address1: user.address,
-                address2: user.address2, 
-                country: user.country,
-                zipcode: user.zipcode, 
-                state: user.state, 
-                city: user.city, 
-                mobile_number: user.mobileNumber
-            }
-        });
+        const response  = await createAccount(apiContext, user);
         responseBody = await response.json();
     } finally {
         await apiContext.dispose();

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../fixtures/fixtures';
 
 import Header from '../pages/header';
 import LoginPage from '../pages/login-page';
@@ -9,9 +9,6 @@ import AccountMessagePage from '../pages/account-message-page';
 import { AccountMessages, LoginPageMsg, SignUpPageMsg } from '../../../constants/test-strings';
 import { deleteUserAndVerify } from '../../../utils/account-utils';
 
-import { generateUserData, loadUserData } from '../../../utils/generateTestData';
-import { UserData } from '../../../interfaces/user';
-
 let header: Header;
 let loginPage: LoginPage;
 let signUpPage: SignUpPage;
@@ -19,15 +16,7 @@ let mainPage: MainPage;
 let cookiePopup: CookiePopup;
 let accountMessage: AccountMessagePage;
 
-let newUser: UserData;
-
 test.describe('New user registration', () => {
-
-    test.beforeAll(async () => {
-        await generateUserData(1);
-        const userData = await loadUserData();
-        newUser = userData.users[0];
-    });
 
     test.beforeEach(async ({ page }) => {
       loginPage = new LoginPage(page);
@@ -40,7 +29,7 @@ test.describe('New user registration', () => {
       await cookiePopup.acceptCookieIfVisible();
     });
 
-    test(`register new user, verify account creation and delete account`, async ( {page} ) => {
+    test(`register new user, verify account creation and delete account`, async ( {page, newUser} ) => {
         expect(await mainPage.isSliderVisible()).toBeTruthy();
 
         await header.clickLogin();
@@ -72,7 +61,7 @@ test.describe('New user registration', () => {
         expect(await mainPage.isSliderVisible()).toBeTruthy();     
     });
 
-    test(`register new user without optional fields`, async ( {page} ) => {
+    test(`register new user without optional fields`, async ( {page, newUser} ) => {
         expect(await mainPage.isSliderVisible()).toBeTruthy();
 
         await header.clickLogin();
@@ -115,41 +104,14 @@ test.describe('New user registration', () => {
         await expect(page).toHaveURL('/login');
     });
 
-    test(`register a new user with existing email`, async ({ page} ) => {
+    test(`should not register with existing email`, async ({ registeredUser} ) => {
         expect(await mainPage.isSliderVisible()).toBeTruthy();
-
         await header.clickLogin();
         expect(await loginPage.getSignUpFormHeader()).toBe(LoginPageMsg.SIGNUP_FORM_HEADER);
-        
-        await loginPage.fillAndSubmitSignUpForm(newUser.customerfullname, newUser.email);
 
-        expect(await signUpPage.getFormHeader()).toBe(SignUpPageMsg.ACCOUNT_INFORMATION_HEADER);
-
-        await signUpPage.fillAndSubmitSignUpForm('Mrs', newUser.password, newUser.birthDay, 
-                                        newUser.birthMonth, newUser.birthYear, 
-                                        newUser.firstName, newUser.lastName, 
-                                        newUser.company, newUser.address, 
-                                        newUser.address2, newUser.state, 
-                                        newUser.city, newUser.zipcode, newUser.mobileNumber,
-                                        true, true);
-
-        await accountMessage.clickContinueButton();
-
-        await header.clickLogout();
-        
-        await header.clickLogin();
-
-        await loginPage.fillAndSubmitSignUpForm(newUser.customerfullname, newUser.email);
+        await loginPage.fillAndSubmitSignUpForm(registeredUser.customerfullname, registeredUser.email);
 
         expect(await loginPage.getSignUpErrorMessage()).toBe(LoginPageMsg.SIGNUP_ERROR_MSG);
-
-        await header.clickLogin();
-        
-        await loginPage.fillAndSubmitLoginForm(newUser.email, newUser.password);
-
-        await deleteUserAndVerify(header, accountMessage);
-
-        await expect(page).toHaveURL('/');
     });
 
 })

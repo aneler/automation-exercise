@@ -104,41 +104,14 @@ test.describe('New user registration', () => {
         await expect(page).toHaveURL('/login');
     });
 
-    test(`register a new user with existing email`, async ({ page, newUser} ) => {
+    test(`should not register with existing email`, async ({ registeredUser} ) => {
         expect(await mainPage.isSliderVisible()).toBeTruthy();
-
         await header.clickLogin();
         expect(await loginPage.getSignUpFormHeader()).toBe(LoginPageMsg.SIGNUP_FORM_HEADER);
-        
-        await loginPage.fillAndSubmitSignUpForm(newUser.customerfullname, newUser.email);
 
-        expect(await signUpPage.getFormHeader()).toBe(SignUpPageMsg.ACCOUNT_INFORMATION_HEADER);
-
-        await signUpPage.fillAndSubmitSignUpForm('Mrs', newUser.password, newUser.birthDay, 
-                                        newUser.birthMonth, newUser.birthYear, 
-                                        newUser.firstName, newUser.lastName, 
-                                        newUser.company, newUser.address, 
-                                        newUser.address2, newUser.state, 
-                                        newUser.city, newUser.zipcode, newUser.mobileNumber,
-                                        true, true);
-
-        await accountMessage.clickContinueButton();
-
-        await header.clickLogout();
-        
-        await header.clickLogin();
-
-        await loginPage.fillAndSubmitSignUpForm(newUser.customerfullname, newUser.email);
+        await loginPage.fillAndSubmitSignUpForm(registeredUser.customerfullname, registeredUser.email);
 
         expect(await loginPage.getSignUpErrorMessage()).toBe(LoginPageMsg.SIGNUP_ERROR_MSG);
-
-        await header.clickLogin();
-        
-        await loginPage.fillAndSubmitLoginForm(newUser.email, newUser.password);
-
-        await deleteUserAndVerify(header, accountMessage);
-
-        await expect(page).toHaveURL('/');
     });
 
 })

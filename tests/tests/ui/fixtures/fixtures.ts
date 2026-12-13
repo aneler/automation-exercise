@@ -4,6 +4,11 @@ import { deleteAccount, createAccount } from '../../api/requests/api-requests';
 import { UserData } from '../../../interfaces/user';
 
 export const test = base.extend<{ newUser: UserData; registeredUser: UserData }>({
+    page: async ({ page }, use) => {
+        await page.route(/googlesyndication|doubleclick|adservice|googleads/, route => route.abort());
+        await use(page); 
+    }, 
+
     newUser: async ({ request }, use) => {
         const user = generateSingleUser();
         await use(user);

@@ -1,2 +1,66 @@
-# automation-exercise
+# automation-exercise testing
+
 E2E test automation for automationexercise.com using Playwright + TypeScript
+
+![Playwright Tests](https://github.com/aneler/automation-exercise/actions/workflows/playwright.yml/badge.svg) 
+
+## What is tested
+
+- UI
+    - Registration: successful, without optional fields, incorrect email format, existing email
+    - Login: successful login, logout, wrong password, unregistered email
+- API: GET products and brands lists, rejection of unsupported methods
+
+## Tech stack
+
+Playwright, TypeScript, Faker, Allure, GitHub Actions
+
+## Design decisions 
+
+- Page Object Model
+- Test data managed through fixtures: `newUser`, `registeredUser`. Each test gets its own user and cleans up after itself, tests are independent and can be executed in parallel
+- Test data is prepared via API, which is faster and more stable than through UI
+- All API requests in one place, and are reused by tests, fixtures and global setup
+- Retries are enabled only in CI, because the site sometimes responds with "heavy load (queue full)"
+
+## Getting started
+
+### Prerequisites 
+- Node.js 18+ 
+
+### Install
+
+- Install project dependencies: `npm ci`
+- Install browser for Playwright: `npx playwright install chromium`
+
+### Run tests
+
+- Run all tests: `npx playwright test`
+- Run UI tests: `npx playwright test tests/tests/ui/`
+- Run API tests: `npx playwright test tests/tests/api/`
+- Run a single test by name: `npx playwright test tests/tests/ui/specs/signup-test.spec.ts -g "existing email"`
+
+### Allure report
+- `npx allure generate allure-results --clean`
+- `npx allure open`
+
+## API behavior notes
+
+- The API always returns HTTP 200, even for errors. The actual status code is in the `responseCode` field of the response body. This differs from HTTP conventions. Tests check both the HTTP status and `responseCode`
+
+## Project tree
+```
+tests
+├── constants
+├── interfaces
+├── setup
+├── tests
+│   ├── api
+│   │   ├── requests
+│   │   └── specs
+│   └── ui
+│       ├── fixtures
+│       ├── pages
+│       └── specs
+└── utils
+```

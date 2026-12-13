@@ -9,6 +9,7 @@ E2E test automation for automationexercise.com using Playwright + TypeScript
 - UI
     - Registration: successful, without optional fields, incorrect email format, existing email
     - Login: successful login, logout, wrong password, unregistered email
+    - Shopping cart: add item to the cart, delete item from the cart
 - API: GET products and brands lists, rejection of unsupported methods
 
 ## Tech stack
@@ -20,8 +21,9 @@ Playwright, TypeScript, Faker, Allure, GitHub Actions
 - Page Object Model
 - Test data managed through fixtures: `newUser`, `registeredUser`. Each test gets its own user and cleans up after itself, tests are independent and can be executed in parallel
 - Test data is prepared via API, which is faster and more stable than through UI
-- All API requests in one place, and are reused by tests, fixtures and global setup
+- All API requests are in one place, and are reused by tests, fixtures and global setup
 - Retries are enabled only in CI, because the site sometimes responds with "heavy load (queue full)"
+- Ads are blocked in the page fixture through `page.route()` because google ad overlays appeared randomly and blocked page elements.
 
 ## Getting started
 

@@ -5,6 +5,7 @@ export default defineConfig({
   timeout: 30000,
   retries: 0,
   globalSetup: require.resolve('./tests/setup/global-setup.ts'),
+  globalTeardown: require.resolve('./tests/setup/global-teardown.ts'),
   use: {
     baseURL: 'https://automationexercise.com',
     headless: true,

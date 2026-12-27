@@ -14,5 +14,5 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
-  reporter: [['list'], ['allure-playwright']],
+  reporter: [['list'], ['allure-playwright'], ['html', { open: 'never' }]],
 });

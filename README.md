@@ -28,7 +28,7 @@ Playwright, TypeScript, Faker, Allure, GitHub Actions
 ## Getting started
 
 ### Prerequisites 
-- Node.js 18+ 
+- Node.js 22+ 
 
 ### Install
 
@@ -37,14 +37,16 @@ Playwright, TypeScript, Faker, Allure, GitHub Actions
 
 ### Run tests
 
-- Run all tests: `npx playwright test`
-- Run UI tests: `npx playwright test tests/tests/ui/`
-- Run API tests: `npx playwright test tests/tests/api/`
+- Run all tests: `npm test`
+- Run UI tests: `npm run test:ui`
+- Run API tests: `npm run test:api`
 - Run a single test by name: `npx playwright test tests/tests/ui/specs/signup-test.spec.ts -g "existing email"`
 
-### Allure report
-- `npx allure generate allure-results --clean`
-- `npx allure open`
+### Reports
+
+- Allure report: `npm run report`
+- HTML report (Playwright): `npx playwright show-report`
+- CI: the HTML report of every run is saved as the `playwright-report` artifact for 7 days (Actions → select a run → Artifacts)
 
 ## API behavior notes
 
